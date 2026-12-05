@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title> Mapy </title>
+  <link rel="icon" type="image/jpeg" href="slike/logo.jpeg">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <script src="script.js" defer></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js')
+        .then(() => console.log('Service Worker je registrovan.'))
+        .catch(err => console.log('Greška:', err));
+    }
+  </script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+  <h2>📍 Mapy - pinuj, podeli, ponovi! </h2>
+  <div id="mapa"></div>
+  <select id="filter">
+  <option value="Sve">🔍 Prikaži sve</option>
+  <option value="Restoran">🍽 Restoran</option>
+  <option value="Kafić">☕ Kafić</option>
+  <option value="Pogled">🌄 Pogled</option>
+  <option value="Parking">🅿️ Parking</option>
+  <option value="Klub">🎉 Klub</option>
+  <option value="Kafa">🧋 Kafa za poneti</option>
+  <option value="Park">🌳 Park</option>
+  <option value="Bankomat">💳 Bankomat</option>
+  <option value="Drugo">📌 Drugo</option></select>
+
+  <div id="deo1">
+    <button id="dugme1">➕ Dodaj tačku na trenutnoj lokaciji</button></div>
+    <div id="deo2" style="display:none;"></div>
+    <div id="deo3" class="klasa1" style="display: none;">
+      <textarea id="beleske" placeholder=" Beleške" rows="3"></textarea>
+      <select id="select1">
+        <option value="Restoran">🍽 Restoran</option>
+        <option value="Kafić">☕ Kafić</option>
+        <option value="Pogled">🌄 Pogled</option>
+        <option value="Parking">🅿️ Parking</option>
+        <option value="Klub">🎉 Klub</option>
+        <option value="Kafa">🧋 Kafa za poneti</option>
+        <option value="Park">🌳 Park</option>
+        <option value="Bankomat">💳 Bankomat</option>
+        <option value="Drugo">📌 Drugo</option>
+      </select>
+      <input type="file" id="dodajsliku" accept="image/*"  />
+      <button id="sacuvajDugme">💾 Sačuvaj tačku</button>
+      <button id="otkaziDugme">❌ Otkaži</button>
+  </div>
+
+  <ul id="lista1" class="lista-1"></ul>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</body>
+</html>
